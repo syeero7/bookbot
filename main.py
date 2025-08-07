@@ -2,18 +2,11 @@ from stats import count_characters, count_words, get_sorted_character_list
 
 
 def main():
-    print("============ BOOKBOT ============")
     text = get_book_text("./books/frankenstein.txt")
-
-    print("Analyzing book found at books/frankenstein.txt...")
-    print("----------- Word Count ----------")
-    print(f"Found {count_words(text)} total words")
-
-    print("--------- Character Count -------")
+    word_count = count_words(text)
     char_dict = count_characters(text)
-    characters = get_sorted_character_list(char_dict)
-    pretty_print_character_count(characters)
-    print("============= END ===============")
+    sorted_characters = get_sorted_character_list(char_dict)
+    pretty_print_result(word_count, sorted_characters)
 
 
 def get_book_text(filepath):
@@ -21,15 +14,21 @@ def get_book_text(filepath):
         return f.read()
 
 
-def pretty_print_character_count(characters):
-    str = ""
+def pretty_print_result(word_count, character_count):
+    character_count_str = ""
 
-    for dict in characters:
+    for dict in character_count:
         char, num = dict["char"], dict["num"]
         if char.isalpha():
-            str += f"{char}: {num}\n"
+            character_count_str += f"{char}: {num}\n"
 
-    print(str)
+    print("============ BOOKBOT ============")
+    print("Analyzing book found at books/frankenstein.txt...")
+    print("----------- Word Count ----------")
+    print(f"Found {word_count} total words")
+    print(character_count_str)
+    print("--------- Character Count -------")
+    print("============= END ===============")
 
 
 main()
